@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game — Mirza Zubair</title>
+  <meta name="description" content="A memory card matching game built with HTML, CSS and JavaScript. Flip cards, match the fruit pairs, beat your best moves and time.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">JavaScript Project</p>
+      <h1>Memory Card Game</h1>
+      <p class="subtitle">Flip two cards at a time and match all the fruit pairs.
+        Fewer moves and a faster time mean a better score.</p>
+    </header>
+
+    <section class="panel" aria-label="Game controls and score">
+      <div class="controls">
+        <div class="difficulty" role="group" aria-label="Difficulty">
+          <button type="button" class="diff-btn" data-difficulty="easy">Easy · 6 pairs</button>
+          <button type="button" class="diff-btn active" data-difficulty="medium">Medium · 8 pairs</button>
+          <button type="button" class="diff-btn" data-difficulty="hard">Hard · 12 pairs</button>
+        </div>
+        <button type="button" id="newGameBtn" class="new-game-btn">↻ New Game</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Moves</span>
+          <span class="stat-value" id="movesValue">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timeValue">0:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Pairs</span>
+          <span class="stat-value" id="pairsValue">0 / 8</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="bestValue">—</span>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="status" id="statusText" role="status">Pick a card to start. The timer starts on your first flip.</p>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board board-medium" id="board" aria-label="Memory card board"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS and JavaScript by Mirza Zubair · Best scores are saved in your browser.</p>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="winModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <p class="win-emoji" aria-hidden="true">🏆</p>
+      <h2 id="winTitle">You matched them all!</h2>
+      <p class="stars" id="winStars" aria-label="Star rating"></p>
+      <div class="win-stats">
+        <div><span>Moves</span><strong id="winMoves">0</strong></div>
+        <div><span>Time</span><strong id="winTime">0:00</strong></div>
+        <div><span>Difficulty</span><strong id="winDifficulty">Medium</strong></div>
+      </div>
+      <p class="win-note" id="winNote"></p>
+      <div class="modal-actions">
+        <button type="button" id="playAgainBtn" class="new-game-btn">Play Again</button>
+        <button type="button" id="closeModalBtn" class="ghost-btn">See Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
